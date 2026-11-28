@@ -106,26 +106,42 @@ describe('Real-browser motion-graphics & layout-shift QA', () => {
           assert.ok(distinctGliderTops.size >= 5, `Expected smooth multi-frame glider motion, got ${distinctGliderTops.size} distinct frames`);
         }
 
-        // Verify continuous RAF motion whenever a range bracket shrinks/moves across steps (e.g. Binary Search)
+        // Verify continuous RAF motion whenever a range bracket shrinks, expands, or slides across steps
         let sawAnimatedBracket = false;
         const stepCountText = await page.locator('.dsa-transport .dsa-step-counter').textContent();
         const maxProbeSteps = Math.min(4, Number((stepCountText || '').split('/')[1]?.trim() || 1) - 2);
         for (let k = 0; k < maxProbeSteps; k += 1) {
           const samples = await clickForwardAndSample();
-          const bStart = samples[0]?.bracketLeft;
-          const bEnd = samples[samples.length - 1]?.bracketLeft;
-          if (typeof bStart === 'number' && typeof bEnd === 'number' && Math.abs(bEnd - bStart) > 10) {
+          const lStart = samples[0]?.bracketLeft;
+          const lEnd = samples[samples.length - 1]?.bracketLeft;
+          const rStart = samples[0]?.bracketRight;
+          const rEnd = samples[samples.length - 1]?.bracketRight;
+          const leftMoved = typeof lStart === 'number' && typeof lEnd === 'number' && Math.abs(lEnd - lStart) > 10;
+          const rightMoved = typeof rStart === 'number' && typeof rEnd === 'number' && Math.abs(rEnd - rStart) > 10;
+          if (leftMoved || rightMoved) {
             sawAnimatedBracket = true;
-            const distinctBrackets = new Set(samples.map((s) => Math.round(s.bracketLeft)));
-            assert.ok(distinctBrackets.size >= 5, `Expected smooth multi-frame range bracket shrink, got ${distinctBrackets.size} distinct frames`);
-            const rightEdges = samples.map((s) => s.bracketRight).filter((v) => typeof v === 'number');
-            const rightDrift = Math.max(...rightEdges) - Math.min(...rightEdges);
-            assert.ok(rightDrift <= 1.5, `Expected right bracket bound to stay locked during left shrink, drifted ${rightDrift}px`);
+            if (leftMoved) {
+              const distinctLeft = new Set(samples.map((s) => Math.round(s.bracketLeft)));
+              assert.ok(distinctLeft.size >= 5, `Expected smooth multi-frame left bracket motion, got ${distinctLeft.size} distinct frames`);
+            }
+            if (rightMoved) {
+              const distinctRight = new Set(samples.map((s) => Math.round(s.bracketRight)));
+              assert.ok(distinctRight.size >= 5, `Expected smooth multi-frame right bracket motion, got ${distinctRight.size} distinct frames`);
+            }
+            if (leftMoved && !rightMoved) {
+              const rightEdges = samples.map((s) => s.bracketRight).filter((v) => typeof v === 'number');
+              const rightDrift = Math.max(...rightEdges) - Math.min(...rightEdges);
+              assert.ok(rightDrift <= 1.5, `Expected right bracket bound to stay locked during left shrink, drifted ${rightDrift}px`);
+            } else if (rightMoved && !leftMoved) {
+              const leftEdges = samples.map((s) => s.bracketLeft).filter((v) => typeof v === 'number');
+              const leftDrift = Math.max(...leftEdges) - Math.min(...leftEdges);
+              assert.ok(leftDrift <= 1.5, `Expected left bracket bound to stay locked during right expand, drifted ${leftDrift}px`);
+            }
             break;
           }
         }
         if (await page.locator('.dsa-range-bracket').count()) {
-          assert.equal(sawAnimatedBracket, true, 'Expected range bracket to animate smoothly across frames during search shrinking');
+          assert.equal(sawAnimatedBracket, true, 'Expected range bracket to animate smoothly across frames');
         }
 
         // Step through remaining steps & verify zero vertical layout shift across stage, array, and code panel

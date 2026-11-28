@@ -1,0 +1,239 @@
+@import "../../../../shared/styles/base.css";
+
+.kd-stage-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.kd-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 2px var(--space-1);
+}
+
+.kd-beacons {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.kd-beacon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--state-active-border);
+  background: var(--state-active-bg);
+  color: var(--state-active-ink);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--dur-step) var(--ease-standard),
+    border-color var(--dur-step) var(--ease-standard),
+    color var(--dur-step) var(--ease-standard),
+    transform var(--dur-step) var(--ease-standard);
+}
+
+.kd-beacon--best {
+  border-color: var(--state-target-border);
+  background: var(--state-target-bg);
+  color: var(--state-target-ink);
+}
+
+.kd-beacon--best[data-updated="true"] {
+  border-color: var(--state-done-border);
+  background: var(--state-done-bg);
+  color: var(--state-done-ink);
+  transform: scale(1.04);
+}
+
+.kd-beacon-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.kd-beacon-val {
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.kd-meter {
+  flex: 1 1 220px;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 180px;
+}
+
+.kd-meter-labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+}
+
+.kd-meter-labels strong {
+  color: var(--ink-primary);
+}
+
+.kd-meter-track {
+  position: relative;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.kd-meter-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: var(--state-active-border);
+  will-change: left, width;
+  transition: background-color var(--dur-step) var(--ease-standard);
+}
+
+.kd-meter-fill[data-tone="done"] {
+  background: var(--state-done-border);
+}
+
+.kd-meter-fill[data-tone="warn"] {
+  background: var(--state-mutate-border);
+}
+
+/* Fixed-height Decision & Sum Bridge Strip (zero vertical layout shift) */
+.kd-bridge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: var(--space-1) var(--space-3);
+  height: 68px;
+}
+
+.kd-bridge-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  transition: opacity var(--dur-micro) var(--ease-standard);
+}
+
+.kd-bridge-row[data-visible="false"] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.kd-bridge-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  transition: border-color var(--dur-step) var(--ease-standard),
+    background-color var(--dur-step) var(--ease-standard),
+    color var(--dur-step) var(--ease-standard);
+}
+
+.kd-bridge[data-tone="compare"] .kd-bridge-chip--left {
+  background: var(--state-active-bg);
+  border-color: var(--state-active-border);
+  color: var(--state-active-ink);
+}
+
+.kd-bridge[data-tone="compare"] .kd-bridge-chip--right {
+  background: var(--state-compare-bg);
+  border-color: var(--state-compare-border);
+  color: var(--state-compare-ink);
+}
+
+.kd-bridge[data-tone="done"] .kd-bridge-chip--right {
+  background: var(--state-done-bg);
+  border-color: var(--state-done-border);
+  color: var(--state-done-ink);
+}
+
+.kd-bridge[data-tone="warn"] .kd-bridge-chip--left {
+  background: var(--state-mutate-bg);
+  border-color: var(--state-mutate-border);
+  color: var(--state-mutate-ink);
+}
+
+.kd-bridge-op {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  transition: background-color var(--dur-step) var(--ease-standard),
+    color var(--dur-step) var(--ease-standard),
+    border-color var(--dur-step) var(--ease-standard);
+}
+
+.kd-bridge[data-tone="compare"] .kd-bridge-op {
+  background: var(--state-compare-badge);
+  border-color: var(--state-compare-badge);
+  color: #ffffff;
+}
+
+.kd-bridge[data-tone="done"] .kd-bridge-op {
+  background: var(--state-done-badge);
+  border-color: var(--state-done-badge);
+  color: #ffffff;
+}
+
+.kd-bridge[data-tone="warn"] .kd-bridge-op {
+  background: var(--state-mutate-badge);
+  border-color: var(--state-mutate-badge);
+  color: #ffffff;
+}
+
+.kd-bridge-caption {
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+.kd-bridge[data-tone="compare"] .kd-bridge-caption,
+.kd-bridge[data-tone="done"] .kd-bridge-caption,
+.kd-bridge[data-tone="warn"] .kd-bridge-caption {
+  color: var(--ink-primary);
+  font-weight: 550;
+}
