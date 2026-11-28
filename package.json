@@ -1,0 +1,23 @@
+{
+  "name": "dsa-animation-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reusable foundation for premium, interactive, deterministic educational DSA animations.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:all": "node tools/build.mjs --all",
+    "build:check": "node tools/build.mjs --all --check",
+    "scaffold": "node tools/scaffold.mjs",
+    "validate": "node tools/validate.mjs",
+    "test": "node --test tests/*.test.js animations/*/*/tests/*.test.js",
+    "test:browser": "node --test tests/browser-qa.test.js",
+    "check": "node tools/validate.mjs && node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
+}

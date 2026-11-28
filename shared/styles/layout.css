@@ -1,0 +1,233 @@
+/* ==========================================================================
+   DSA Animation Engine — Responsive Editorial Shell Layout
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.dsa-shell {
+  height: 100dvh;
+  min-height: 600px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-4) var(--space-2);
+  gap: var(--space-2);
+}
+
+/* Header */
+.dsa-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dsa-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dsa-category-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+}
+
+.dsa-title {
+  margin: 0;
+  font-size: clamp(1.12rem, 1.4vw, 1.34rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink-primary);
+}
+
+.dsa-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  letter-spacing: -0.01em;
+}
+
+.dsa-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+/* Primary Workspace Grid: Stage + Transport + Input (61%) | Cohesive Inspector (39%) */
+.dsa-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.56fr) minmax(350px, 1fr);
+  gap: var(--space-3);
+  align-items: stretch;
+  min-height: 0;
+  height: 100%;
+}
+
+.dsa-stage-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.dsa-stage-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-stage);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  min-height: 300px;
+  overflow: hidden;
+}
+
+.dsa-stage-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 7px var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.dsa-stage-canvas {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  overflow-x: auto;
+  overflow-y: auto;
+  min-height: 240px;
+  background-image: radial-gradient(var(--stage-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dsa-stage-canvas > * {
+  margin-inline: auto;
+}
+
+/* Cohesive Hairline-Divided Editorial Inspector Card */
+.dsa-inspector {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+
+.dsa-inspector > .dsa-panel {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.dsa-inspector > .dsa-panel + .dsa-panel {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dsa-inspector > .dsa-panel:last-child {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Bottom Dock: Compact Custom Input Strip */
+.dsa-dock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .dsa-workspace {
+    grid-template-columns: minmax(0, 1.3fr) minmax(300px, 1fr);
+  }
+}
+
+@media (max-width: 880px) {
+  .dsa-shell {
+    height: auto;
+    min-height: 100vh;
+    grid-template-rows: auto 1fr;
+    padding: var(--space-2) var(--space-3) var(--space-3);
+  }
+
+  .dsa-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .dsa-stage-column,
+  .dsa-inspector {
+    height: auto;
+  }
+
+  .dsa-stage-card {
+    flex: none;
+    height: auto;
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 520px) {
+  .dsa-shell {
+    padding: var(--space-2);
+    gap: var(--space-2);
+  }
+
+  .dsa-stage-canvas {
+    padding: var(--space-3) var(--space-2);
+    min-height: 230px;
+  }
+}

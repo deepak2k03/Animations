@@ -1,0 +1,260 @@
+@import "../../../../shared/styles/base.css";
+
+.bs-stage-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+/* Open Editorial Focal Strip (no nested box chrome) */
+.bs-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 2px var(--space-1);
+}
+
+.bs-target-beacon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--state-target-border);
+  background: var(--state-target-bg);
+  color: var(--state-target-ink);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--dur-step) var(--ease-standard),
+    border-color var(--dur-step) var(--ease-standard),
+    color var(--dur-step) var(--ease-standard),
+    transform var(--dur-step) var(--ease-standard);
+}
+
+.bs-target-beacon[data-found="true"] {
+  background: var(--state-done-bg);
+  border-color: var(--state-done-border);
+  color: var(--state-done-ink);
+  transform: scale(1.04);
+}
+
+.bs-target-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.bs-target-num {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.bs-meter {
+  flex: 1 1 220px;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 180px;
+}
+
+.bs-meter-labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.77rem;
+  color: var(--ink-secondary);
+}
+
+.bs-meter-labels strong {
+  color: var(--ink-primary);
+}
+
+/* Variant Selector in Stage Toolbar */
+.bs-variant-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+.bs-variant-tab {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--ease-standard),
+    color var(--dur-micro) var(--ease-standard);
+}
+
+.bs-variant-tab:hover {
+  color: var(--ink-primary);
+}
+
+.bs-variant-tab[aria-selected="true"] {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.bs-variant-tab:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.bs-meter-track {
+  position: relative;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.bs-meter-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--state-active-border);
+  will-change: left, width, opacity;
+  transition: background-color var(--dur-step) var(--ease-standard);
+}
+
+.bs-meter-fill[data-tone="done"] {
+  background: var(--state-done-border);
+}
+
+.bs-meter-fill[data-tone="warn"] {
+  background: var(--state-mutate-border);
+}
+
+/* Open Focal Comparison Strip — fixed min-height prevents array from shifting vertically */
+.bs-bridge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-1) var(--space-3);
+  height: 68px;
+  justify-content: center;
+}
+
+.bs-bridge-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  transition: opacity var(--dur-micro) var(--ease-standard);
+}
+
+.bs-bridge-row[data-visible="false"] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.bs-bridge-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  transition: transform var(--dur-step) var(--ease-standard),
+    border-color var(--dur-step) var(--ease-standard),
+    background-color var(--dur-step) var(--ease-standard);
+}
+
+.bs-bridge[data-tone="compare"] .bs-bridge-chip--mid {
+  background: var(--state-compare-bg);
+  border-color: var(--state-compare-border);
+  color: var(--state-compare-ink);
+  transform: scale(1.04);
+}
+
+.bs-bridge[data-tone="done"] .bs-bridge-chip--mid {
+  background: var(--state-done-bg);
+  border-color: var(--state-done-border);
+  color: var(--state-done-ink);
+}
+
+.bs-bridge-op {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 3px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  transition: background-color var(--dur-step) var(--ease-standard),
+    color var(--dur-step) var(--ease-standard),
+    border-color var(--dur-step) var(--ease-standard),
+    transform var(--dur-step) var(--ease-standard);
+}
+
+.bs-bridge[data-tone="compare"] .bs-bridge-op {
+  background: var(--state-compare-badge);
+  border-color: var(--state-compare-badge);
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+.bs-bridge[data-tone="done"] .bs-bridge-op {
+  background: var(--state-done-badge);
+  border-color: var(--state-done-badge);
+  color: #ffffff;
+}
+
+.bs-bridge[data-tone="warn"] .bs-bridge-op {
+  background: var(--state-mutate-badge);
+  border-color: var(--state-mutate-badge);
+  color: #ffffff;
+}
+
+.bs-bridge-caption {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+.bs-bridge[data-tone="compare"] .bs-bridge-caption,
+.bs-bridge[data-tone="done"] .bs-bridge-caption,
+.bs-bridge[data-tone="warn"] .bs-bridge-caption {
+  color: var(--ink-primary);
+  font-weight: 550;
+}
